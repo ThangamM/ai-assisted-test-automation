@@ -3,7 +3,11 @@ from pytest_bdd import given, when, then, parsers
 from pages.login_page import LoginPage
 from pages.products_page import ProductsPage
 
-
+@pytest.fixture(autouse=True)
+def launch_and_teardown(page):
+    page.goto("https://www.saucedemo.com")
+    yield
+    
 @pytest.fixture
 def app_pages(page):
     return {"Login": LoginPage(page),
