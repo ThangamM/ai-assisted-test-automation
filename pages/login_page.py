@@ -13,5 +13,3 @@ class LoginPage(BasePage):
             "Error message": page.locator(LoginLocators.ERROR_MESSAGE),
         }
 
-    def open(self):
-        self.page.goto("https://www.saucedemo.com")
