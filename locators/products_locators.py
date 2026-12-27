@@ -1,2 +1,5 @@
 class ProductsLocators:
     TITLE = "[data-test='title']"
+    ADD_BACKPACK = "[data-test='add-to-cart-sauce-labs-backpack']"
+    CART_NUMBER = "[data-test='shopping-cart-badge']"
+    REMOVE_BACKPACK = "[data-test='remove-sauce-labs-backpack']"

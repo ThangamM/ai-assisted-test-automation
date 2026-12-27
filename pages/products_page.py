@@ -8,4 +8,7 @@ class ProductsPage(BasePage):
         super().__init__(page)
         self.elements = {
             "Title": page.locator(ProductsLocators.TITLE),
+            "Add backpack": page.locator(ProductsLocators.ADD_BACKPACK),
+            "Cart number": page.locator(ProductsLocators.CART_NUMBER),
+            "Remove backpack": page.locator(ProductsLocators.REMOVE_BACKPACK),
         }
