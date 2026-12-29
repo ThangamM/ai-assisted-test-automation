@@ -1,5 +1,5 @@
 import pytest
-from pytest_bdd import given, when, then, parsers
+from pytest_bdd import step, parsers
 from pages.login_page import LoginPage
 from pages.products_page import ProductsPage
 
@@ -15,21 +15,25 @@ def app_pages(page):
             }
 
 
-@given(parsers.parse('the "{page_name}" page is open'))
+@step(parsers.parse('the "{page_name}" page is open'))
 def open_page(app_pages, page_name):
     app_pages[page_name].open()
 
 
-@when(parsers.parse('"{text}" is entered in the "{name}" field on the "{page_name}" page'))
+@step(parsers.parse('"{text}" is entered in the "{name}" field on the "{page_name}" page'))
 def enter_text(app_pages, text, name, page_name):
     app_pages[page_name].enter_text(name, text)
 
 
-@when(parsers.parse('the "{name}" button from the "{page_name}" page is clicked'))
+@step(parsers.parse('the "{name}" button from the "{page_name}" page is clicked'))
 def click_button(app_pages, name, page_name):
     app_pages[page_name].click(name)
 
 
-@then(parsers.parse('the "{name}" on the "{page_name}" page contains "{text}"'))
+@step(parsers.parse('the "{name}" on the "{page_name}" page contains "{text}"'))
 def check_text(app_pages, name, page_name, text):
     app_pages[page_name].check_text(name, text)
+
+@step(parsers.parse('the "{name}" on the "{page_name}" page is not displayed')) 
+def check_not_displayed(app_pages,name, page_name):   
+    app_pages[page_name].check_not_visible(name)

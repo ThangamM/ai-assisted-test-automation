@@ -24,3 +24,6 @@ class BasePage:
 
     def check_text(self, name: str, text: str):
         expect(self.elements[name]).to_contain_text(text)
+
+    def check_not_visible(self, name: str):
+        expect(self.elements[name]).to_be_hidden()
