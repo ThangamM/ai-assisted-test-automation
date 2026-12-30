@@ -5,3 +5,5 @@ class ProductsLocators:
     REMOVE_BACKPACK = "[data-test='remove-sauce-labs-backpack']"
     SORT_MENU = "[data-test='product-sort-container']"
     PRODUCT_PRICE = "[data-test='inventory-item-price']"
+    CART_ICON = "[data-test='shopping-cart-link']"
+    PRODUCT = "[data-test='inventory-item']"

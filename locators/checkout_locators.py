@@ -1,0 +1,12 @@
+class CheckoutLocators:
+    FIRST_NAME = "[data-test='firstName']"
+    LAST_NAME = "[data-test='lastName']"
+    POSTAL_CODE = "[data-test='postalCode']"
+    CONTINUE_BUTTON = "[data-test='continue']"
+    ERROR_MESSAGE = "[data-test='error']"
+    PRODUCT_NAME = "[data-test='inventory-item-name']"
+    FINISH_BUTTON = "[data-test='finish']"
+    CONFIRMATION = "[data-test='complete-header']"
+    PDF_BUTTON = "[data-test='generate-pdf-order']"
+    ITEM_TOTAL = "[data-test='subtotal-label']"
+    PRODUCT_PRICE = "[data-test='inventory-item-price']"

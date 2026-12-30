@@ -44,3 +44,21 @@ class BasePage:
     def check_high_to_low(self, name: str):
         prices = self.get_prices(name)
         assert prices == sorted(prices, reverse=True), f"Not sorted: {prices}"
+
+    def get_amount(self, name: str):
+        text = self.elements[name].inner_text()
+        return float(text.split("$")[1])
+
+    def check_sum(self, name: str, prices_name: str):
+        amount = self.get_amount(name)
+        expected = round(sum(self.get_prices(prices_name)), 2)
+        assert amount == expected, f"{name} is {amount}, but the prices add up to {expected}"
+
+    def check_pdf_download(self, name: str):
+        with self.page.expect_download() as download_info:
+            self.elements[name].click()
+        download = download_info.value
+        assert download.suggested_filename.endswith(".pdf")
+        download.save_as("test-results/order.pdf")
+        with open("test-results/order.pdf", "rb") as file:
+            assert file.read(4) == b"%PDF", "The file is not a real PDF"
