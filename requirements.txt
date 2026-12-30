@@ -10,6 +10,7 @@ parse_type==0.6.6
 playwright==1.66.1
 pluggy==1.7.0
 Pygments==2.21.1
+pypdf==7.4.2
 pytest==9.2.0
 pytest-bdd==9.0.1
 pytest-playwright==0.10.0

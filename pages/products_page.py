@@ -11,4 +11,11 @@ class ProductsPage(BasePage):
             "Add backpack": page.locator(ProductsLocators.ADD_BACKPACK),
             "Cart number": page.locator(ProductsLocators.CART_NUMBER),
             "Remove backpack": page.locator(ProductsLocators.REMOVE_BACKPACK),
+            "Sort menu": page.locator(ProductsLocators.SORT_MENU),
+            "Prices": page.locator(ProductsLocators.PRODUCT_PRICE),
+            "Cart icon": page.locator(ProductsLocators.CART_ICON),
         }
+
+    def add_to_cart(self, product: str):
+        item = self.page.locator(ProductsLocators.PRODUCT).filter(has_text=product)
+        item.get_by_role("button", name="Add to cart").click()
