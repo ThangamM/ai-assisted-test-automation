@@ -1,10 +1,15 @@
 import pytest
+from playwright.sync_api import expect
 from pytest_bdd import step, parsers
 from pages.login_page import LoginPage
 from pages.products_page import ProductsPage
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
 from utils.pdf_reader import read_pdf
+
+# Wait up to 10 seconds for each check, because some users have a slow shop
+expect.set_options(timeout=10_000)
+
 
 @pytest.fixture(autouse=True)
 def launch_and_teardown(page):
