@@ -11,4 +11,6 @@ class ProductsPage(BasePage):
             "Add backpack": page.locator(ProductsLocators.ADD_BACKPACK),
             "Cart number": page.locator(ProductsLocators.CART_NUMBER),
             "Remove backpack": page.locator(ProductsLocators.REMOVE_BACKPACK),
+            "Sort menu": page.locator(ProductsLocators.SORT_MENU),
+            "Prices": page.locator(ProductsLocators.PRODUCT_PRICE)
         }
